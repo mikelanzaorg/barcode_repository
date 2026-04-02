@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Barcode Scanner Test</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Library CDNs -->
+  <script src="https://unpkg.com/@zxing/library@0.19.1/umd/index.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@ericblade/quagga2/dist/quagga.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>Barcode Scanner Test</h1>
+    <p class="subtitle">Library Comparison Tool</p>
+  </header>
+
+  <!-- Library tabs -->
+  <div class="tab-bar" role="tablist">
+    <button class="tab active" data-scanner="zxing"   role="tab">ZXing</button>
+    <button class="tab"        data-scanner="quagga"  role="tab">Quagga2</button>
+    <button class="tab"        data-scanner="native"  role="tab">Native</button>
+    <button class="tab"        data-scanner="html5qr" role="tab">html5-qrcode</button>
+  </div>
+
+  <!-- Library info bar -->
+  <div class="lib-info-bar">
+    <div>
+      <span id="lib-name" class="lib-name">ZXing-js</span>
+      <span id="lib-desc" class="lib-desc">Open source · zxing-team/zxing-js</span>
+    </div>
+    <span id="lib-status" class="status-badge starting">Starting…</span>
+  </div>
+
+  <!-- Camera area -->
+  <div class="video-wrapper">
+    <div id="scanner-container"></div>
+    <div class="scan-guide" id="scan-guide"></div>
+  </div>
+
+  <!-- Last scan result -->
+  <div class="result-panel">
+    <div id="last-scan">
+      <div class="no-scan">Point camera at a barcode…</div>
+    </div>
+  </div>
+
+  <!-- Stats + actions bar -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-value" id="stat-count">0</span>
+      <span class="stat-label">Scans</span>
+    </div>
+    <div class="stat">
+      <span class="stat-value" id="stat-avg">—</span>
+      <span class="stat-label">Avg Time</span>
+    </div>
+    <div class="bar-actions">
+      <button id="btn-clear"  class="btn-ghost">Clear</button>
+      <button id="btn-export" class="btn-ghost">Export CSV</button>
+    </div>
+  </div>
+
+  <!-- Scan log -->
+  <div id="scan-log">
+    <div class="log-empty">No scans yet</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

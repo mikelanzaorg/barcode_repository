@@ -1,0 +1,291 @@
+/* ── Reset & custom properties ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #2563eb;
+  --green:   #16a34a;
+  --red:     #dc2626;
+  --yellow:  #d97706;
+  --bg:      #f1f5f9;
+  --card:    #ffffff;
+  --text:    #0f172a;
+  --muted:   #64748b;
+  --border:  #e2e8f0;
+  --radius:  8px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  min-height: 100dvh;
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+header {
+  background: var(--blue);
+  color: #fff;
+  padding: 14px 16px 12px;
+  text-align: center;
+}
+header h1    { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+header .subtitle { font-size: 0.75rem; opacity: 0.75; margin-top: 2px; }
+
+/* ── Tabs ──────────────────────────────────────────────────── */
+.tab-bar {
+  display: flex;
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar { display: none; }
+
+.tab {
+  flex: 1;
+  min-width: 72px;
+  padding: 11px 8px;
+  border: none;
+  background: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+/* ── Library info bar ──────────────────────────────────────── */
+.lib-info-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.lib-name { font-weight: 700; font-size: 0.88rem; margin-right: 6px; }
+.lib-desc { font-size: 0.72rem; color: var(--muted); }
+
+.status-badge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+.status-badge.ready       { background: #dcfce7; color: #15803d; }
+.status-badge.starting    { background: #fef9c3; color: #a16207; }
+.status-badge.error       { background: #fee2e2; color: #b91c1c; }
+.status-badge.unsupported { background: #f1f5f9; color: #64748b; }
+
+/* ── Camera area ───────────────────────────────────────────── */
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 300px;
+  background: #000;
+  overflow: hidden;
+}
+
+#scanner-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* Videos inserted by ZXing or BarcodeDetector scanners */
+#scanner-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Quagga2 creates a canvas we want to fill the space */
+#scanner-container canvas.drawingBuffer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* html5-qrcode injects a video + overlay — let it fill the container */
+#scanner-container #html5qr-div {
+  width: 100%;
+  height: 100%;
+}
+#scanner-container #html5qr-div video {
+  object-fit: cover;
+}
+
+/* Scan guide overlay (aiming rectangle) */
+.scan-guide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 76%;
+  height: 40%;
+  border: 2px solid rgba(255,255,255,0.65);
+  border-radius: 6px;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.28);
+  z-index: 10;
+}
+
+/* Corner accent lines */
+.scan-guide::before, .scan-guide::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #fff;
+  border-style: solid;
+}
+.scan-guide::before {
+  top: -2px; left: -2px;
+  border-width: 3px 0 0 3px;
+  border-radius: 4px 0 0 0;
+}
+.scan-guide::after {
+  bottom: -2px; right: -2px;
+  border-width: 0 3px 3px 0;
+  border-radius: 0 0 4px 0;
+}
+
+/* Info / error message box inside camera area */
+.msg-box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  background: rgba(0,0,0,0.6);
+  z-index: 20;
+}
+.msg-box strong { display: block; margin-bottom: 6px; font-size: 0.95rem; }
+
+/* ── Last scan result ──────────────────────────────────────── */
+.result-panel {
+  background: var(--card);
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#last-scan {
+  text-align: center;
+  width: 100%;
+}
+
+.no-scan { color: var(--muted); font-size: 0.88rem; }
+
+.scan-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.04em;
+  word-break: break-all;
+}
+.scan-meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+/* ── Stats bar ─────────────────────────────────────────────── */
+.stats-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 14px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+.stat-value { font-size: 1.1rem; font-weight: 700; color: var(--blue); line-height: 1.1; }
+.stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.bar-actions { margin-left: auto; display: flex; gap: 8px; }
+
+.btn-ghost {
+  padding: 6px 12px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.btn-ghost:active { background: var(--border); }
+
+/* ── Scan log ──────────────────────────────────────────────── */
+#scan-log {
+  padding: 6px 0 24px;
+  overflow-y: auto;
+  max-height: 240px;
+}
+
+.log-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 24px 0;
+}
+
+.log-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+
+.log-time { color: var(--muted); min-width: 52px; font-variant-numeric: tabular-nums; }
+
+.log-lib {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 62px;
+  text-align: center;
+  white-space: nowrap;
+}
+.log-lib.zxing   { background: #dbeafe; color: #1d4ed8; }
+.log-lib.quagga  { background: #f3e8ff; color: #7e22ce; }
+.log-lib.native  { background: #dcfce7; color: #15803d; }
+.log-lib.html5qr { background: #ffedd5; color: #c2410c; }
+
+.log-value {
+  flex: 1;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.log-format { color: var(--muted); white-space: nowrap; font-size: 0.7rem; }
+.log-ms     { color: var(--muted); white-space: nowrap; font-size: 0.7rem; min-width: 38px; text-align: right; }
